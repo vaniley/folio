@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I'm Lazarrew</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="shortcut icon" href="img.png" type="image/x-icon">
+    <meta property="og:image" content="img.png"> 
+    <meta property="og:image:type" content="image/png"> 
+    <meta property="og:image:width" content="768"> 
+    <meta property="og:image:height" content="768">
+    <meta name="description" content="Самая личная страница Lazarrew">
+
+
+</head>
+<body>
+    <header>
+        <div class="bg-animation"></div>
+        <div class="container">
+            <div class="header-content">
+                <div class="header-text">
+                    <h1>Привет! Я <span class="gradient-text">Lazarrew!</span></h1>
+                    <p class="description">Программист, владеющий навыками разработки ботов для Discord/Telegram и других реализаций идей.</p>
+                </div>
+                <div class="profile-image">
+                    <img src="img.png" alt="Image">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="info-blocks">
+            <div id="about" class="info-block">
+                <h2>Обо мне</h2>
+                <p>Я увлеченный разработчик, который любит создавать инновационные решения и улучшать пользовательский опыт.</p>
+            </div>
+            <div id="skills" class="info-block">
+                <h2>Мои навыки</h2>
+                <p>Разработка ботов для Discord, создание и администрирование серверов, веб-разработка и многое другое.</p>
+            </div>
+            <div id="projects" class="info-block">
+                <h2>Проекты</h2>
+                <p>Немного позже</p>
+            </div>
+        </section>
+
+        <section class="contact-buttons">
+            <a href="https://t.me/Lazarrew" class="contact-button"><i class="fab fa-telegram-plane"></i></a>
+            <a href="https://discord.gg/MAc9YXnRsh" class="contact-button"><i class="fab fa-discord"></i></a>
+            <a href="https://github.com/vaniley" class="contact-button"><i class="fab fa-github"></i></a>
+        </section>
+    </main>
+
+    <!-- <div id="scroll-top">
+        <i class="fas fa-chevron-up"></i>
+    </div> -->
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const infoBlocks = document.querySelectorAll('.info-block');
+            const scrollTopBtn = document.getElementById('scroll-top');
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            infoBlocks.forEach(block => {
+                observer.observe(block);
+            });
+
+            window.addEventListener('scroll', () => {
+                if (window.pageYOffset > 300) {
+                    scrollTopBtn.classList.add('visible');
+                } else {
+                    scrollTopBtn.classList.remove('visible');
+                }
+            });
+
+            scrollTopBtn.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
