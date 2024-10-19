@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&display=swap');
         
 * {
     margin: 0;
@@ -11,7 +11,7 @@ html {
 }
 
 body {
-    font-family: 'Poppins', sans-serif;
+    font-family: "Raleway", sans-serif;
     background-color: #0a0a0a;
     color: #fff;
     overflow-x: hidden;
@@ -68,7 +68,7 @@ h1 {
 }
 
 .gradient-text {
-    background: linear-gradient(to right, #6f00ff, #b700ff);
+    background: linear-gradient(to right, #7b1cf7, #b700ff);
     background-clip: text; /* Стандартное свойство */
     -webkit-background-clip: text; /* Для WebKit-браузеров */
     -webkit-text-fill-color: transparent;
@@ -171,7 +171,7 @@ h1 {
     display: inline-flex;
     justify-content: center;
     gap: 20px;
-    margin-top: 50px; 
+    margin-top: 30px; 
     position: relative;
     bottom: 20px;
     left: 50%;
@@ -236,5 +236,7 @@ h1 {
       text-align: center; /* Выравнивание картинки по центру */
       margin-bottom: 20px; /* Добавьте отступ снизу */
     }
-  }
+}
+
+
   
