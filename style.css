@@ -103,6 +103,11 @@ a {
     text-align: center;
 }
 
+.more-projects-link:hover {
+    background-color: #fff;
+    color: #000;
+}
+
 .gradient-text {
     background: linear-gradient(to right, #7b1cf7, #b700ff);
     background-clip: text; 
