@@ -321,6 +321,12 @@ a {
     box-shadow: none;
 }
 
+.version {
+    align-content: center;
+    text-align: center; /* Центрирование текста */
+    color: #ffffff50;
+}
+
 
 @media (max-width: 768px) {
     .container {
