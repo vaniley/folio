@@ -323,6 +323,10 @@ a {
 
 
 @media (max-width: 768px) {
+    .container {
+        margin-top: 100px;
+    }
+
     .header-content {
       flex-direction: column-reverse; 
     }
