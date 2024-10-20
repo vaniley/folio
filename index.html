@@ -7,17 +7,19 @@
     <link rel="stylesheet" href="style.css">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
     <link rel="shortcut icon" href="img.png" type="image/x-icon">
-    <meta property="og:image" content="img.png"> 
-    <meta property="og:image:type" content="image/png"> 
-    <meta property="og:image:width" content="768"> 
+    <meta property="og:image" content="img.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="768">
     <meta property="og:image:height" content="768">
     <meta name="description" content="Самая личная страница Lazarrew">
-
-
 </head>
 <body>
     <header>
-        <div class="bg-animation"></div>
+        <div class="bg-animation">
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            </div>
         <div class="container">
             <div class="header-content">
                 <div class="header-text">
@@ -35,15 +37,65 @@
         <section class="info-blocks">
             <div id="about" class="info-block">
                 <h2>Обо мне</h2>
-                <p>Я увлеченный разработчик, который любит создавать инновационные решения и улучшать пользовательский опыт.</p>
+                <p>Я увлеченный разработчик, который любит создавать инновационные решения и улучшать пользовательский опыт. Я постоянно стремлюсь к самосовершенствованию и изучению новых технологий, чтобы создавать высококачественные и эффективные продукты.</p>
             </div>
             <div id="skills" class="info-block">
                 <h2>Мои навыки</h2>
-                <p>Разработка ботов для Discord, создание и администрирование серверов, веб-разработка и многое другое.</p>
+                <div class="skills-grid">
+                    <div class="skill">
+                        <i class="fab fa-python"></i>
+                        <p>Python</p>
+                    </div>
+                    <div class="skill">
+                        <i class="fab fa-js-square"></i>
+                        <p>JavaScript</p>
+                    </div>
+                    <div class="skill">
+                        <i class="fab fa-html5"></i>
+                        <p>HTML</p>
+                    </div>
+                    <div class="skill">
+                        <i class="fab fa-css3-alt"></i>
+                        <p>CSS</p>
+                    </div>
+                    <div class="skill">
+                        <i class="fa-brands fa-rust"></i>
+                        <p>Rust</p>
+                    </div>
+                </div>
             </div>
             <div id="projects" class="info-block">
                 <h2>Проекты</h2>
-                <p>Немного позже</p>
+                <div class="projects-grid">
+                    <!-- <div class="project">
+                        <img src="project1.jpg" alt="Project 1"> 
+                        <h3>Название проекта 1</h3>
+                        <p>Краткое описание проекта 1.</p>
+                        <a href="#" class="project-link">Подробнее</a>
+                    </div> -->
+                    <div class="project">
+                        <h3>Telegram Tickets Bot</h3>
+                        <p>Удобная поддержка пользователей в раздельных чатах. Каждое обращение разделено на ветки в группе, что упрощает взаимодействие с пользователями.</p>
+                        <a href="https://github.com/vaniley/Tickets-Support-bot" class="project-link">Подробнее</a>
+                    </div>
+                    <div class="project">
+                        <h3>MicroBin</h3>
+                        <p>Удобная очистка корзины прямо из треи, альтернатива MiniBin. Поддерживает перевод на другие языки.</p>
+                        <a href="https://github.com/vaniley/MicroBin" class="project-link">Подробнее</a>
+                    </div>
+                    <div class="project">
+                        <h3>Telegram Speech2Text Bot</h3>
+                        <p>Telegram бот преобразующий голосовые сообщения в текст с использованием OpenAI API для транскрипции аудио.</p>
+                        <a href="https://github.com/vaniley/Telegram-SpeechToText" class="project-link">Подробнее</a>
+                    </div>
+                    <div class="project">
+                        <h3>Telegram Custom Menu Bot</h3>
+                        <p>Гибкий и настраиваемый Telegram-бот, разработанный для предоставления поддержки и информации через иерархическую систему меню.</p>
+                        <a href="https://github.com/vaniley/CustomMenu-Support-Bot" class="project-link">Подробнее</a>
+                    </div>
+
+                    <a href="https://github.com/vaniley" class="more-projects-link">Больше проектов →</a>
+                </div>
             </div>
         </section>
 
@@ -54,14 +106,10 @@
         </section>
     </main>
 
-    <!-- <div id="scroll-top">
-        <i class="fas fa-chevron-up"></i>
-    </div> -->
-
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             const infoBlocks = document.querySelectorAll('.info-block');
-            const scrollTopBtn = document.getElementById('scroll-top');
+            
 
             const observer = new IntersectionObserver((entries) => {
                 entries.forEach(entry => {
@@ -75,18 +123,6 @@
                 observer.observe(block);
             });
 
-            window.addEventListener('scroll', () => {
-                if (window.pageYOffset > 300) {
-                    scrollTopBtn.classList.add('visible');
-                } else {
-                    scrollTopBtn.classList.remove('visible');
-                }
-            });
-
-            scrollTopBtn.addEventListener('click', () => {
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-            });
-
             document.querySelectorAll('a[href^="#"]').forEach(anchor => {
                 anchor.addEventListener('click', function (e) {
                     e.preventDefault();
@@ -96,6 +132,22 @@
                 });
             });
         });
+
+        document.addEventListener('DOMContentLoaded', () => {
+    const projects = document.querySelectorAll('.project');
+    let maxHeight = 0;
+
+    projects.forEach(project => {
+        if (project.clientHeight > maxHeight) {
+            maxHeight = project.clientHeight;
+        }
+    });
+
+    projects.forEach(project => {
+        project.style.height = maxHeight + 'px';
+    });
+});
+
     </script>
 </body>
 </html>

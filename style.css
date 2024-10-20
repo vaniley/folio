@@ -1,5 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&display=swap');
-        
+
 * {
     margin: 0;
     padding: 0;
@@ -38,16 +38,35 @@ header {
     left: 0;
     width: 100%;
     height: 100%;
-    background: linear-gradient(45deg, #800080, #5900ff, #bc38f0);
-    opacity: 0.15;
-    animation: bgAnimation 15s ease infinite;
+    overflow: hidden; 
 }
 
-@keyframes bgAnimation {
-    0% { transform: scale(1) rotate(0deg); }
-    50% { transform: scale(1.2) rotate(5deg); }
-    100% { transform: scale(1) rotate(0deg); }
+.particle {
+    position: absolute;
+    background: radial-gradient(circle, rgba(111,0,255,0.5) 0%, rgba(183,0,255,0) 80%);
+    border-radius: 50%;
+    animation: particleFlow 10s linear infinite;
 }
+
+@keyframes particleFlow {
+    0% {
+        transform: translateY(110vh) scale(0);
+        opacity: 0;
+    }
+    20% {
+        transform: translateY(0) scale(1);
+        opacity: 0.8;
+    }
+    80% {
+        transform: translateY(-10vh) scale(0.5);
+        opacity: 0.2;
+    }
+    100% {
+        transform: translateY(-110vh) scale(0);
+        opacity: 0;
+    }
+}
+
 
 .header-content {
     display: flex;
@@ -67,14 +86,30 @@ h1 {
     text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
 }
 
+a {
+    text-decoration: none;
+    color: #fff;
+    font-size: 1.2em;
+    transition: all 0.3s ease;
+}
+
+.more-projects-link {
+    display: block; /* Изменяем display на block */
+    margin: 20px auto; /* Центрируем по горизонтали */
+    padding: 10px 20px;
+    border: 1px solid #fff;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
 .gradient-text {
     background: linear-gradient(to right, #7b1cf7, #b700ff);
-    background-clip: text; /* Стандартное свойство */
-    -webkit-background-clip: text; /* Для WebKit-браузеров */
+    background-clip: text; 
+    -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     animation: gradientAnimation 5s ease infinite;
 }
-
 
 @keyframes gradientAnimation {
     0% { background-position: 0% 50%; }
@@ -85,25 +120,15 @@ h1 {
 .description {
     font-size: 1.2em;
     margin-bottom: 30px;
-    text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+    animation: shimmer 2s linear infinite; 
 }
 
-.cta-button {
-    display: inline-block;
-    padding: 12px 24px;
-    background: linear-gradient(to right, #6f00ff, #b700ff);
-    color: white;
-    text-decoration: none;
-    border-radius: 30px;
-    font-weight: bold;
-    transition: all 0.3s ease;
-    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+@keyframes shimmer {
+    0% { text-shadow: 0 0 10px rgba(255,255,255,0.5); }
+    50% { text-shadow: 0 0 20px rgba(255,255,255,0.8); }
+    100% { text-shadow: 0 0 10px rgba(255,255,255,0.5); }
 }
 
-.cta-button:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 6px 8px rgba(0,0,0,0.2);
-}
 
 .profile-image {
     flex: 1;
@@ -167,6 +192,97 @@ h1 {
     width: 100%;
 }
 
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); 
+    gap: 20px;
+}
+
+.skill {
+    text-align: center;
+    padding: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.2); 
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+.skill:hover {
+    background-color: rgba(255, 255, 255, 0.1); 
+    transform: translateY(-5px);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+.skill i {
+    font-size: 3em;
+    margin-bottom: 10px;
+    color: #6f00ff; 
+}
+
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Оставляем это */
+    gap: 30px;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); 
+}
+
+@media (min-width: 768px) { /* Только для экранов шире 768px */
+    .projects-grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 колонки */
+    }
+}
+
+
+.project {
+    border: 1px solid rgba(255, 255, 255, 0.2); 
+    border-radius: 10px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    min-height: 200px;
+    display: flex; 
+    flex-direction: column;
+    justify-content: space-between; 
+}
+
+.project:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+.project img {
+    width: 100%;
+    height: 200px; 
+    object-fit: cover; 
+}
+
+.project h3 {
+    font-size: 1.5em;
+    margin: 15px 0;
+    padding: 0 15px;
+}
+
+.project p {
+    padding: 0 15px;
+    margin-bottom: 15px;
+    word-break: break-word;
+}
+
+.project-link {
+    display: block;
+    text-align: center;
+    padding: 10px;
+    background-color: #6f00ff;
+    color: white;
+    text-decoration: none;
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+    transition: background-color 0.3s ease;
+}
+
+.project-link:hover {
+    background-color: #b700ff; 
+}
+
 .contact-buttons {
     display: inline-flex;
     justify-content: center;
@@ -185,58 +301,51 @@ h1 {
     justify-content: center;
     width: 60px; 
     height: 60px; 
-    background: transparent; /* Убираем фон */
+    background: transparent;
     color: white; 
     text-decoration: none;
     border-radius: 50%; 
     font-size: 48px; 
     transition: all 0.5s ease;
-    box-shadow: none; /* Убираем тень */
+    box-shadow: none;
 }
 
 .contact-button:hover {
     transform: translateY(-5px) rotate(360deg);
-    background: rgba(255, 255, 255, 0.1); /* Добавляем полупрозрачный фон при наведении */
-    box-shadow: none; /* Убираем тень при наведении */
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow: none;
 }
 
 
-#scroll-top {
-    position: fixed;
-    bottom: 20px;
-    right: 20px;
-    background: linear-gradient(to right, #6f00ff, #b700ff);
-    color: white;
-    width: 50px;
-    height: 50px;
-    text-align: center;
-    line-height: 50px;
-    border-radius: 50%;
-    font-size: 20px;
-    cursor: pointer;
-    opacity: 0;
-    transition: opacity 0.3s ease, transform 0.3s ease;
-    z-index: 1000;
-}
-
-#scroll-top.visible {
-    opacity: 1;
-}
-
-#scroll-top:hover {
-    transform: translateY(-3px);
-}
-
-@media (max-width: 768px) { /* Измените значение ширины по необходимости */
+@media (max-width: 768px) {
     .header-content {
-      flex-direction: column-reverse; /* Измените порядок элементов */
+      flex-direction: column-reverse; 
     }
   
     .profile-image {
-      text-align: center; /* Выравнивание картинки по центру */
-      margin-bottom: 20px; /* Добавьте отступ снизу */
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .skills-grid {
+        grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); 
+    }
+
+    .projects-grid {
+        display: grid; /* Используем grid */
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Автоматическое количество колонок с минимальной шириной 250px */
+        gap: 30px;
+        justify-content: center; /* Центрируем блоки по горизонтали */
+    }
+
+    .project {
+        min-height: auto;
+        padding: 15px;
+    }
+
+    .project-link {
+        border-radius: 10px;
+        width: 100%;
+        box-sizing: border-box;
     }
 }
-
-
-  
