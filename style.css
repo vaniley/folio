@@ -1,5 +1,21 @@
 @import url('https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&display=swap');
 
+:root {
+    /* Primary Colors */
+    --color-primary-dark: #0a0a0a;
+    --color-primary-light: #fff;
+    --color-accent-purple: #183940;
+    --color-accent-pink: #54878C;
+    --color-selection-bg: #2A401A;
+
+    /*  Neutral Shades */
+     --color-neutral-shadow: rgba(0,0,0,0.5);
+     --color-neutral-border: rgba(255, 255, 255, 0.2);
+     --color-neutral-hover: rgba(255, 255, 255, 0.1);
+     --color-neutral-text-disabled: #ffffff50;
+     --color-black: #000;
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -7,7 +23,7 @@
 }
 
 ::selection {
-    background-color: #b700ff;
+    background-color: var(--color-selection-bg);
 }
 
 html {
@@ -16,8 +32,8 @@ html {
 
 body {
     font-family: "Raleway", sans-serif;
-    background-color: #0a0a0a;
-    color: #fff;
+    background-color: var(--color-primary-dark);
+    color: var(--color-primary-light);
     overflow-x: hidden;
     line-height: 1.6;
 }
@@ -49,14 +65,14 @@ header {
 h1 {
     font-size: 4em;
     margin-bottom: 20px;
-    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    text-shadow: 2px 2px 4px var(--color-neutral-shadow);
     user-select: none;
 }
 
 
 a {
     text-decoration: none;
-    color: #fff;
+    color: var(--color-primary-light);
     font-size: 1.2em;
     transition: all 0.3s ease;
     user-select: none;
@@ -66,20 +82,20 @@ a {
     display: block;
     margin: 20px auto;
     padding: 10px 20px;
-    border: 1px solid #fff;
+    border: 1px solid var(--color-primary-light);
     border-radius: 5px;
     transition: all 0.3s ease;
     text-align: center;
 }
 
 .more-projects-link:hover {
-    background-color: #fff;
-    color: #000;
+    background-color: var(--color-primary-light);
+    color: var(--color-black);
 }
 
 
 .gradient-text {
-    background: linear-gradient(to right, #6f00ff, #b700ff);
+    background: linear-gradient(to right, var(--color-accent-purple), var(--color-accent-pink));
     background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -105,7 +121,7 @@ a {
 .profile-image img {
     max-width: 100%;
     height: auto;
-    filter: drop-shadow(5px 5px 10px rgba(0,0,0,0.5));
+    filter: drop-shadow(5px 5px 10px var(--color-neutral-shadow));
     border-radius: 10%;
     transition: all 0.3s ease;
 }
@@ -145,7 +161,7 @@ a {
     left: 0;
     width: 50px;
     height: 3px;
-    background: linear-gradient(to right, #6f00ff, #b700ff);
+    background: linear-gradient(to right, var(--color-accent-purple), var(--color-accent-pink));
     transition: width 0.3s ease;
 }
 
@@ -162,23 +178,23 @@ a {
 .skill {
     text-align: center;
     padding: 20px;
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    border: 1px solid var(--color-neutral-border);
     border-radius: 10px;
     transition: all 0.3s ease;
     user-select: none;
 }
 
 .skill:hover {
-    background-color: rgba(255, 255, 255, 0.1);
+    background-color: var(--color-neutral-hover);
     transform: translateY(-5px);
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 2px 5px var(--color-neutral-shadow);
 }
 
 
 .skill i {
     font-size: 3em;
     margin-bottom: 10px;
-    color: #b700ff;
+    color: var(--color-accent-pink);
 }
 
 .projects-grid {
@@ -194,11 +210,11 @@ a {
 }
 
 .project {
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    border: 1px solid var(--color-neutral-border);
     border-radius: 10px;
     overflow: hidden;
     transition: all 0.3s ease;
-    min-height: 200px;  /*  Устанавливает минимальную высоту */
+    min-height: 200px;
     display: flex;
     flex-direction: column;
     justify-content: space-between; 
@@ -207,7 +223,7 @@ a {
 
 .project:hover {
     transform: translateY(-5px);
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 2px 5px var(--color-neutral-shadow);
 }
 
 
@@ -228,8 +244,8 @@ a {
     display: block;
     text-align: center;
     padding: 10px;
-    background-color: #6f00ff;
-    color: white;
+    background-color: var(--color-accent-purple);
+    color: var(--color-primary-light);
     text-decoration: none;
     border-bottom-left-radius: 10px;
     border-bottom-right-radius: 10px;
@@ -237,7 +253,7 @@ a {
 }
 
 .project-link:hover {
-    background-color: #b700ff;
+    background-color: var(--color-accent-pink);
 }
 
 
@@ -260,28 +276,28 @@ a {
     width: 60px;
     height: 60px;
     background: transparent;
-    color: white;
+    color: var(--color-primary-light);
     text-decoration: none;
     border-radius: 50%;
-    font-size: 48px; 
+    font-size: 48px;
     transition: all 0.5s ease;
 }
 
 
 .contact-button:hover {
     transform: translateY(-5px) rotate(360deg);
-    background: rgba(255, 255, 255, 0.1);
+    background: var(--color-neutral-hover);
 }
 
 
 .version {
     text-align: center;
-    color: #ffffff50;
+    color: var(--color-neutral-text-disabled);
 }
 
 @media (max-width: 768px) {
     .container {
-        margin-top: 100px; /* Add margin to the top on smaller screens */
+        margin-top: 100px;
     }
 
     .header-content {
@@ -303,13 +319,13 @@ a {
     }
 
     .project {
-        min-height: auto; /* Remove min-height on smaller screens */
-        padding: 15px; /* Add some padding */
+        min-height: auto;
+        padding: 15px;
     }
 
 
     .project-link {
-        border-radius: 10px; /* Make the button full width */
+        border-radius: 10px;
         width: 100%;
         box-sizing: border-box;
     }
