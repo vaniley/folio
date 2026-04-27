@@ -1,26 +1,21 @@
-@import url('https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Raleway:wght@400;600;700;900&display=swap');
 
 :root {
-    /* Primary Colors */
     --color-primary-dark: #0a0a0a;
     --color-primary-light: #fff;
     --color-accent-purple: #183940;
     --color-accent-pink: #54878C;
     --color-selection-bg: #0F1D29;
-
-    /*  Neutral Shades */
-     --color-neutral-shadow: rgba(0,0,0,0.5);
-     --color-neutral-border: rgba(255, 255, 255, 0.2);
-     --color-neutral-hover: rgba(255, 255, 255, 0.1);
-     --color-neutral-text-disabled: #ffffff50;
-     --color-black: #000;
+    --color-neutral-shadow: rgba(0,0,0,0.5);
+    --color-neutral-border: rgba(255,255,255,0.2);
+    --color-neutral-hover: rgba(255,255,255,0.1);
+    --color-neutral-text-disabled: #ffffff50;
+    --color-black: #000;
 }
 
-/* html {
-    scroll-behavior: smooth;
-} */
-
-* {
+*,
+*::before,
+*::after {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
@@ -40,6 +35,9 @@ body {
     color: var(--color-primary-light);
     overflow-x: hidden;
     line-height: 1.6;
+    /* Включаем аппаратное ускорение для всей страницы */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
 }
 
 .container {
@@ -73,12 +71,11 @@ h1 {
     user-select: none;
 }
 
-
 a {
     text-decoration: none;
     color: var(--color-primary-light);
     font-size: 1.2em;
-    transition: all 0.3s ease;
+    transition: color 0.3s ease, background-color 0.3s ease, transform 0.3s ease;
     user-select: none;
 }
 
@@ -88,7 +85,6 @@ a {
     padding: 10px 20px;
     border: 1px solid var(--color-primary-light);
     border-radius: 5px;
-    transition: all 0.3s ease;
     text-align: center;
 }
 
@@ -97,18 +93,20 @@ a {
     color: var(--color-black);
 }
 
-
 .gradient-text {
     background: linear-gradient(to right, var(--color-accent-purple), var(--color-accent-pink));
+    background-size: 200% 200%;
     background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     animation: gradientAnimation 5s ease infinite;
+    /* GPU-ускорение для анимации */
+    will-change: background-position;
 }
 
 @keyframes gradientAnimation {
-    0% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
     100% { background-position: 0% 50%; }
 }
 
@@ -127,11 +125,14 @@ a {
     height: auto;
     filter: drop-shadow(5px 5px 10px var(--color-neutral-shadow));
     border-radius: 10%;
-    transition: all 0.3s ease;
+    transition: transform 0.3s ease;
+    /* GPU-ускорение */
+    will-change: transform;
+    transform: translateZ(0);
 }
 
 .profile-image img:hover {
-    transform: scale(1.05) rotate(2deg); 
+    transform: scale(1.05) rotate(2deg) translateZ(0);
 }
 
 .info-blocks {
@@ -141,13 +142,16 @@ a {
 .info-block {
     margin-bottom: 100px;
     opacity: 0;
-    transform: translateY(50px);
-    transition: all 0.8s ease;
+    transform: translateY(50px) translateZ(0);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+    /* GPU-ускорение для анимации появления */
+    will-change: opacity, transform;
 }
 
 .info-block.visible {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) translateZ(0);
+    will-change: auto;
 }
 
 .info-block h2 {
@@ -175,7 +179,7 @@ a {
 
 .skills-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); 
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
     gap: 20px;
 }
 
@@ -184,16 +188,16 @@ a {
     padding: 20px;
     border: 1px solid var(--color-neutral-border);
     border-radius: 10px;
-    transition: all 0.3s ease;
+    transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
     user-select: none;
+    will-change: transform;
 }
 
 .skill:hover {
     background-color: var(--color-neutral-hover);
-    transform: translateY(-5px);
+    transform: translateY(-5px) translateZ(0);
     box-shadow: 0 2px 5px var(--color-neutral-shadow);
 }
-
 
 .skill i {
     font-size: 3em;
@@ -207,9 +211,9 @@ a {
     gap: 30px;
 }
 
-@media (min-width: 768px) { 
+@media (min-width: 768px) {
     .projects-grid {
-        grid-template-columns: repeat(2, 1fr); 
+        grid-template-columns: repeat(2, 1fr);
     }
 }
 
@@ -217,20 +221,18 @@ a {
     border: 1px solid var(--color-neutral-border);
     border-radius: 10px;
     overflow: hidden;
-    transition: all 0.3s ease;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
     min-height: 200px;
     display: flex;
     flex-direction: column;
-    justify-content: space-between; 
+    justify-content: space-between;
+    will-change: transform;
 }
-
 
 .project:hover {
-    transform: translateY(-5px);
+    transform: translateY(-5px) translateZ(0);
     box-shadow: 0 2px 5px var(--color-neutral-shadow);
 }
-
-
 
 .project h3 {
     font-size: 1.5em;
@@ -254,12 +256,12 @@ a {
     border-bottom-left-radius: 10px;
     border-bottom-right-radius: 10px;
     transition: background-color 0.3s ease;
+    font-size: 1em;
 }
 
 .project-link:hover {
     background-color: var(--color-accent-pink);
 }
-
 
 .contact-buttons {
     display: inline-flex;
@@ -270,7 +272,7 @@ a {
     bottom: 20px;
     left: 50%;
     transform: translateX(-50%);
-    z-index: 1000; 
+    z-index: 1000;
 }
 
 .contact-button {
@@ -284,21 +286,21 @@ a {
     text-decoration: none;
     border-radius: 50%;
     font-size: 48px;
-    transition: all 0.5s ease;
+    transition: transform 0.5s ease, background-color 0.5s ease;
+    will-change: transform;
 }
-
 
 .contact-button:hover {
-    transform: translateY(-5px) rotate(360deg);
+    transform: translateY(-5px) rotate(360deg) translateZ(0);
     background: var(--color-neutral-hover);
 }
-
 
 .version {
     text-align: center;
     color: var(--color-neutral-text-disabled);
 }
 
+/* ===== Медиа-запросы ===== */
 @media (max-width: 768px) {
     .container {
         margin-top: 100px;
@@ -312,7 +314,7 @@ a {
         text-align: center;
         margin-bottom: 20px;
     }
-    
+
     .skills-grid {
         grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
     }
@@ -327,10 +329,25 @@ a {
         padding: 15px;
     }
 
-
     .project-link {
         border-radius: 10px;
         width: 100%;
         box-sizing: border-box;
+    }
+}
+
+/* Уменьшаем анимации для пользователей с prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .info-block {
+        opacity: 1;
+        transform: none;
     }
 }

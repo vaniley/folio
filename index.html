@@ -4,22 +4,47 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>I'm Lazarrew</title>
+
+    <!-- Preconnect для ускорения внешних ресурсов -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+
+    <!-- DNS prefetch как запасной вариант -->
+    <link rel="dns-prefetch" href="https://fonts.googleapis.com">
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+
+    <!-- Шрифт: загружаем асинхронно через media trick -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600;700;900&display=swap" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600;700;900&display=swap"></noscript>
+
+    <!-- Font Awesome: загружаем асинхронно -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"></noscript>
+
+    <!-- Основной CSS -->
     <link rel="stylesheet" href="style.css">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+
+    <!-- Favicon -->
     <link rel="shortcut icon" href="img.webp" type="image/webp">
-    <meta property="og:image" content="img.png">
-    <meta property="og:image:type" content="image/png">
+
+    <!-- Open Graph -->
+    <meta property="og:image" content="img.webp">
+    <meta property="og:image:type" content="image/webp">
     <meta property="og:image:width" content="768">
     <meta property="og:image:height" content="768">
     <meta name="description" content="Самая личная страница Lazarrew">
+
+    <!-- Preload критичного изображения -->
+    <link rel="preload" as="image" href="img.webp">
 </head>
 <body>
     <header>
-        <div class="bg-animation">
+        <div class="bg-animation" aria-hidden="true">
             <div class="particle"></div>
             <div class="particle"></div>
             <div class="particle"></div>
-            </div>
+        </div>
         <div class="container">
             <div class="header-content">
                 <div class="header-text">
@@ -27,7 +52,7 @@
                     <p class="description">Бекендер, и немного ML инжинер</p>
                 </div>
                 <div class="profile-image">
-                    <img src="img.webp" alt="Image" loading="eager">
+                    <img src="img.webp" alt="Фото профиля Lazarrew" loading="eager" decoding="async" width="400" height="400">
                 </div>
             </div>
         </div>
@@ -43,23 +68,23 @@
                 <h2>Мои навыки</h2>
                 <div class="skills-grid">
                     <div class="skill">
-                        <i class="fab fa-python"></i>
+                        <i class="fab fa-python" aria-hidden="true"></i>
                         <p>Python</p>
                     </div>
                     <div class="skill">
-                        <i class="fab fa-js-square"></i>
+                        <i class="fab fa-js-square" aria-hidden="true"></i>
                         <p>JavaScript</p>
                     </div>
                     <div class="skill">
-                        <i class="fab fa-html5"></i>
+                        <i class="fab fa-html5" aria-hidden="true"></i>
                         <p>HTML</p>
                     </div>
                     <div class="skill">
-                        <i class="fab fa-css3-alt"></i>
+                        <i class="fab fa-css3-alt" aria-hidden="true"></i>
                         <p>CSS</p>
                     </div>
                     <div class="skill">
-                        <i class="fa-brands fa-rust"></i>
+                        <i class="fa-brands fa-rust" aria-hidden="true"></i>
                         <p>Rust</p>
                     </div>
                 </div>
@@ -67,89 +92,69 @@
             <div id="projects" class="info-block">
                 <h2>Проекты</h2>
                 <div class="projects-grid">
-                    <!-- <div class="project">
-                        <img src="project1.jpg" alt="Project 1"> 
-                        <h3>Название проекта 1</h3>
-                        <p>Краткое описание проекта 1.</p>
-                        <a href="#" class="project-link">Подробнее</a>
-                    </div> -->
                     <div class="project">
                         <h3>Telegram Tickets Bot</h3>
                         <p>Удобная поддержка пользователей в раздельных чатах. Каждое обращение разделено на ветки в группе, что упрощает взаимодействие с пользователями.</p>
-                        <a href="https://github.com/vaniley/Tickets-Support-bot" class="project-link">Подробнее</a>
+                        <a href="https://github.com/vaniley/Tickets-Support-bot" class="project-link" rel="noopener noreferrer" target="_blank">Подробнее</a>
                     </div>
                     <div class="project">
                         <h3>MicroBin</h3>
                         <p>Удобная очистка корзины прямо из треи, альтернатива MiniBin. Поддерживает перевод на другие языки.</p>
-                        <a href="https://github.com/vaniley/MicroBin" class="project-link">Подробнее</a>
+                        <a href="https://github.com/vaniley/MicroBin" class="project-link" rel="noopener noreferrer" target="_blank">Подробнее</a>
                     </div>
                     <div class="project">
                         <h3>Telegram Speech2Text Bot</h3>
                         <p>Telegram бот преобразующий голосовые сообщения в текст с использованием OpenAI API для транскрипции аудио.</p>
-                        <a href="https://github.com/vaniley/Telegram-SpeechToText" class="project-link">Подробнее</a>
+                        <a href="https://github.com/vaniley/Telegram-SpeechToText" class="project-link" rel="noopener noreferrer" target="_blank">Подробнее</a>
                     </div>
                     <div class="project">
                         <h3>Telegram Custom Menu Bot</h3>
                         <p>Гибкий и настраиваемый Telegram-бот, разработанный для предоставления поддержки и информации через иерархическую систему меню.</p>
-                        <a href="https://github.com/vaniley/CustomMenu-Support-Bot" class="project-link">Подробнее</a>
+                        <a href="https://github.com/vaniley/CustomMenu-Support-Bot" class="project-link" rel="noopener noreferrer" target="_blank">Подробнее</a>
                     </div>
-
-                    <a href="https://github.com/vaniley" class="more-projects-link">Больше проектов →</a>
+                    <a href="https://github.com/vaniley" class="more-projects-link" rel="noopener noreferrer" target="_blank">Больше проектов →</a>
                 </div>
             </div>
         </section>
 
         <section class="contact-buttons">
-            <a href="https://t.me/Lazarrew" class="contact-button"><i class="fab fa-telegram-plane"></i></a>
-            <a href="https://discord.gg/MAc9YXnRsh" class="contact-button"><i class="fab fa-discord"></i></a>
-            <a href="https://github.com/vaniley" class="contact-button"><i class="fab fa-github"></i></a>
+            <a href="https://t.me/Lazarrew" class="contact-button" rel="noopener noreferrer" target="_blank" aria-label="Telegram"><i class="fab fa-telegram-plane" aria-hidden="true"></i></a>
+            <a href="https://discord.gg/MAc9YXnRsh" class="contact-button" rel="noopener noreferrer" target="_blank" aria-label="Discord"><i class="fab fa-discord" aria-hidden="true"></i></a>
+            <a href="https://github.com/vaniley" class="contact-button" rel="noopener noreferrer" target="_blank" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
         </section>
     </main>
 
     <p class="version">v0.1.0</p>
 
+    <!-- Скрипт в конце body, без DOMContentLoaded -->
     <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const infoBlocks = document.querySelectorAll('.info-block');
-            
-
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
+        (function () {
+            // Анимация появления блоков при скролле
+            var observer = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
                     if (entry.isIntersecting) {
                         entry.target.classList.add('visible');
+                        observer.unobserve(entry.target); // отписываемся после показа
                     }
                 });
             }, { threshold: 0.1 });
 
-            infoBlocks.forEach(block => {
+            document.querySelectorAll('.info-block').forEach(function (block) {
                 observer.observe(block);
             });
 
-            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-                anchor.addEventListener('click', function (e) {
-                    e.preventDefault();
-                    document.querySelector(this.getAttribute('href')).scrollIntoView({
-                        behavior: 'smooth'
-                    });
+            // Выравнивание высоты карточек проектов
+            var projects = document.querySelectorAll('.project');
+            if (projects.length > 0) {
+                var maxHeight = 0;
+                projects.forEach(function (p) {
+                    if (p.offsetHeight > maxHeight) maxHeight = p.offsetHeight;
                 });
-            });
-        });
-
-        document.addEventListener('DOMContentLoaded', () => {
-    const projects = document.querySelectorAll('.project');
-    let maxHeight = 0;
-
-    projects.forEach(project => {
-        if (project.clientHeight > maxHeight) {
-            maxHeight = project.clientHeight;
-        }
-    });
-
-    projects.forEach(project => {
-        project.style.height = maxHeight + 'px';
-    });
-});
-
+                projects.forEach(function (p) {
+                    p.style.height = maxHeight + 'px';
+                });
+            }
+        })();
     </script>
 </body>
 </html>
