@@ -1,5 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Raleway:wght@400;600;700;900&display=swap');
-
+/* Font loaded in HTML head for better performance */
 :root {
     --color-primary-dark: #0a0a0a;
     --color-primary-light: #fff;
@@ -47,10 +46,9 @@ body {
 }
 
 header {
-    height: 100vh;
+    min-height: 100vh;
     display: flex;
     align-items: center;
-    position: relative;
 }
 
 .header-content {
@@ -209,6 +207,7 @@ a {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     gap: 30px;
+    align-items: stretch;
 }
 
 @media (min-width: 768px) {
@@ -222,7 +221,6 @@ a {
     border-radius: 10px;
     overflow: hidden;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
-    min-height: 200px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;

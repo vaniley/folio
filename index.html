@@ -3,16 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>I'm Lazarrew</title>
+    <title>I'm Lazarrew — Бекендер и ML инженер</title>
+    <meta name="description" content="Персональная страница Lazarrew — бекендер и ML инженер. Проекты на Python, JavaScript, Rust.">
 
     <!-- Preconnect для ускорения внешних ресурсов -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://cdnjs.cloudflare.com">
-
-    <!-- DNS prefetch как запасной вариант -->
-    <link rel="dns-prefetch" href="https://fonts.googleapis.com">
-    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
 
     <!-- Шрифт: загружаем асинхронно через media trick -->
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600;700;900&display=swap" media="print" onload="this.media='all'">
@@ -22,29 +19,47 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" media="print" onload="this.media='all'">
     <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"></noscript>
 
+    <!-- Критичный CSS inline -->
+    <style>
+        :root{--color-primary-dark:#0a0a0a;--color-primary-light:#fff;--color-accent-purple:#183940;--color-accent-pink:#54878C;--color-selection-bg:#0F1D29}
+        *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+        ::selection{background-color:var(--color-selection-bg)}
+        html{scroll-behavior:smooth}
+        body{font-family:Raleway,sans-serif;background-color:var(--color-primary-dark);color:var(--color-primary-light);overflow-x:hidden;line-height:1.6;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+        .container{max-width:1200px;margin:0 auto;padding:0 20px}
+        header{min-height:100vh;display:flex;align-items:center}
+        .header-content{display:flex;justify-content:space-between;align-items:center;width:100%}
+        .header-text{flex:1}
+        h1{font-size:clamp(2rem,5vw,4em);margin-bottom:20px;text-shadow:2px 2px 4px rgba(0,0,0,.5);user-select:none}
+        .gradient-text{background:linear-gradient(to right,#183940,#54878C);background-size:200% 200%;background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:gradientAnimation 5s ease infinite}
+        @keyframes gradientAnimation{0%{background-position:0 50%}50%{background-position:100% 50%}100%{background-position:0 50%}}
+        .description{font-size:1.2em;margin-bottom:30px}
+        .profile-image{flex:1;text-align:right}
+        .profile-image img{max-width:100%;height:auto;filter:drop-shadow(5px 5px 10px rgba(0,0,0,.5));border-radius:10%;transition:transform .3s ease;will-change:transform;transform:translateZ(0)}
+        .profile-image img:hover{transform:scale(1.05) rotate(2deg) translateZ(0)}
+        @media(max-width:768px){.container{margin-top:100px}.header-content{flex-direction:column-reverse}.profile-image{text-align:center;margin-bottom:20px}}
+    </style>
+
     <!-- Основной CSS -->
     <link rel="stylesheet" href="style.css">
 
     <!-- Favicon -->
-    <link rel="shortcut icon" href="img.webp" type="image/webp">
+    <link rel="icon" href="img.webp" type="image/webp">
 
     <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="I'm Lazarrew">
+    <meta property="og:description" content="Персональная страница бекендера и ML инженера">
     <meta property="og:image" content="img.webp">
     <meta property="og:image:type" content="image/webp">
-    <meta property="og:image:width" content="768">
-    <meta property="og:image:height" content="768">
-    <meta name="description" content="Самая личная страница Lazarrew">
+    <meta property="og:image:width" content="400">
+    <meta property="og:image:height" content="400">
 
     <!-- Preload критичного изображения -->
     <link rel="preload" as="image" href="img.webp">
 </head>
 <body>
     <header>
-        <div class="bg-animation" aria-hidden="true">
-            <div class="particle"></div>
-            <div class="particle"></div>
-            <div class="particle"></div>
-        </div>
         <div class="container">
             <div class="header-content">
                 <div class="header-text">
@@ -52,7 +67,7 @@
                     <p class="description">Бекендер, и немного ML инжинер</p>
                 </div>
                 <div class="profile-image">
-                    <img src="img.webp" alt="Фото профиля Lazarrew" loading="eager" decoding="async" width="400" height="400">
+                    <img src="img.webp" alt="Фото профиля Lazarrew" width="400" height="400">
                 </div>
             </div>
         </div>
@@ -99,7 +114,7 @@
                     </div>
                     <div class="project">
                         <h3>MicroBin</h3>
-                        <p>Удобная очистка корзины прямо из треи, альтернатива MiniBin. Поддерживает перевод на другие языки.</p>
+                        <p>Удобная очистка корзины прямо из трей, альтернатива MiniBin. Поддерживает перевод на другие языки.</p>
                         <a href="https://github.com/vaniley/MicroBin" class="project-link" rel="noopener noreferrer" target="_blank">Подробнее</a>
                     </div>
                     <div class="project">
@@ -126,35 +141,21 @@
 
     <p class="version">v0.1.0</p>
 
-    <!-- Скрипт в конце body, без DOMContentLoaded -->
     <script>
-        (function () {
-            // Анимация появления блоков при скролле
-            var observer = new IntersectionObserver(function (entries) {
-                entries.forEach(function (entry) {
+        document.addEventListener('DOMContentLoaded', function() {
+            var observer = new IntersectionObserver(function(entries) {
+                entries.forEach(function(entry) {
                     if (entry.isIntersecting) {
                         entry.target.classList.add('visible');
-                        observer.unobserve(entry.target); // отписываемся после показа
+                        observer.unobserve(entry.target);
                     }
                 });
             }, { threshold: 0.1 });
 
-            document.querySelectorAll('.info-block').forEach(function (block) {
+            document.querySelectorAll('.info-block').forEach(function(block) {
                 observer.observe(block);
             });
-
-            // Выравнивание высоты карточек проектов
-            var projects = document.querySelectorAll('.project');
-            if (projects.length > 0) {
-                var maxHeight = 0;
-                projects.forEach(function (p) {
-                    if (p.offsetHeight > maxHeight) maxHeight = p.offsetHeight;
-                });
-                projects.forEach(function (p) {
-                    p.style.height = maxHeight + 'px';
-                });
-            }
-        })();
+        });
     </script>
 </body>
 </html>
